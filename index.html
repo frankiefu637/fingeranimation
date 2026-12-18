@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emoji 右邊探頭 70% 後偷偷摸摸進場</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            background-color: #f4f4f9;
+            font-family: system-ui, -apple-system, sans-serif;
+        }
+
+        /* 動畫容器：保持 right: -5px 不變 */
+        .peek-container {
+            position: fixed;
+            right: -5px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 32px;
+            user-select: none;
+            pointer-events: none;
+        }
+
+        /* 【☝🏻 目標座標框架】：直接鎖定在最終定點與 -35deg 角度 */
+        .pivot-point {
+            position: absolute;
+            right: 0;
+            top: -16px;
+            width: 85px;
+            height: 32px;
+            transform-origin: 100% 50%;
+            transform: rotate(-35deg);
+        }
+
+        /* 【☝🏻 本體】：從右邊水平探頭進入 70% 後，加入偷偷摸摸動作，24% 起精準停在原位 */
+        .point-up {
+            position: absolute;
+            left: 0;
+            top: 0;
+            display: inline-block;
+            animation: peek70ThenSneak 5.5s linear forwards;
+            will-change: transform;
+        }
+
+        /* 【🤏🏻 本體】：完全保留原本設定 */
+        .pinch {
+            position: absolute;
+            right: 0;
+            top: 12px;
+            display: inline-block;
+            transform: translateX(60px);
+            animation: pinchHorizontal 5.5s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+            animation-delay: 0.1s;
+            will-change: transform;
+        }
+
+        /* 【精準設計】右邊進入 -> 露出 70% -> 偷偷摸摸動作 -> 最終定點 (24%) */
+        @keyframes peek70ThenSneak {
+            /* 0%：從螢幕右邊緣外側水平出發（補償 -35deg 軌道角度，保持水平進入） */
+            0% {
+                transform: translate(110px, 77px) rotate(35deg);
+                animation-timing-function: ease-out;
+            }
+            /* 6%：純水平從右邊探頭進入畫面約 70%（露出大半個身子，剩一點點在右邊緣內） */
+            6% {
+                transform: translate(74px, 52px) rotate(35deg);
+                animation-timing-function: ease-in-out;
+            }
+            /* 9%：【偷偷摸摸開始】突然煞車停頓，警覺地向左歪頭偷瞄 */
+            9% {
+                transform: translate(74px, 52px) rotate(15deg);
+                animation-timing-function: ease-in-out;
+            }
+            /* 13%：再向右後方偷瞄確認沒人跟蹤 */
+            13% {
+                transform: translate(76px, 53px) rotate(48deg);
+                animation-timing-function: ease-in;
+            }
+            /* 16%：小心翼翼地稍微往後縮一點點（做個「差點被發現」的試探退縮） */
+            16% {
+                transform: translate(84px, 59px) rotate(30deg);
+                animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+            }
+            /* 24%~82%：確認安全後，躡手躡腳溜進精準定點，並完美擺出原本的 -35deg 姿勢 */
+            24%, 82% {
+                transform: translate(0px, 0px) rotate(0deg);
+                animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1);
+            }
+            /* 100%：與原本完全相同的水平退場 */
+            100% {
+                transform: translate(110px, 77px) rotate(0deg);
+            }
+        }
+
+        /* 🤏🏻 水平動畫：完全保留原本設定 */
+        @keyframes pinchHorizontal {
+            0%, 26% {
+                transform: translateX(60px);
+            }
+            38% {
+                transform: translateX(-10px);
+            }
+            46% {
+                transform: translateX(-10px);
+            }
+            58% {
+                transform: translateX(-25px);
+            }
+            66% {
+                transform: translateX(-25px);
+            }
+            78%, 100% {
+                transform: translateX(60px);
+            }
+        }
+
+        /* 右下角重播按鈕 */
+        .replay-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            padding: 10px 18px;
+            font-size: 14px;
+            background-color: #333;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            opacity: 0.7;
+            transition: opacity 0.2s;
+        }
+        .replay-btn:hover {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="peek-container" id="stage">
+        <div class="pivot-point">
+            <span class="point-up">☝🏻</span>
+        </div>
+        <span class="pinch">🤏🏻</span>
+    </div>
+
+    <button class="replay-btn" onclick="replayAnimation()">重播動畫</button>
+
+    <script>
+        function replayAnimation() {
+            const stage = document.getElementById('stage');
+            const clone = stage.cloneNode(true);
+            stage.parentNode.replaceChild(clone, stage);
+        }
+    </script>
+
+</body>
+</html>
