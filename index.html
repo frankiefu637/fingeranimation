@@ -36,7 +36,6 @@
             transform-origin: 100% 50%; /* 圓心精準在螢幕右邊邊緣線上 */
             transform: rotate(0deg);
             animation: pointSwing 5.5s linear forwards;
-            animation-delay: 0.4s;
             will-change: transform;
         }
 
@@ -48,7 +47,6 @@
             display: inline-block;
             transform: translateX(130px);
             animation: pointHorizontal 5.5s linear forwards;
-            animation-delay: 0.4s;
             will-change: transform;
         }
 
@@ -105,11 +103,11 @@
             }
             /* 46%~58%：向左水平移動，緊緊貼著轉入 35 度後的 ☝🏻 */
             58% {
-                transform: translateX(-34px);
+                transform: translateX(-25px);
             }
             /* 58%~66%：貼近後短暫停留 */
             66% {
-                transform: translateX(-34px);
+                transform: translateX(-25px);
             }
             /* 66%~78%：快速向右水平移開，直接進入右邊邊緣 */
             78%, 100% {
